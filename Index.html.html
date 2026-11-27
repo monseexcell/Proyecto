@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Temario Desarrollado: Calidad en los Sistemas de Información (IFC-1008)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        tecnm: {
+                            blue: '#1B396A',
+                            dark: '#102446',
+                            gold: '#B38E5D',
+                            wine: '#691C32',
+                            light: '#F4F6F9'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1B396A 0%, #0F2342 65%, #1E3A8A 100%);
+        }
+        .tab-active {
+            background-color: #1B396A;
+            color: #FFFFFF;
+            box-shadow: 0 4px 10px -1px rgba(27, 57, 106, 0.28);
+        }
+        .tab-inactive {
+            background-color: #FFFFFF;
+            color: #475569;
+            border: 1px solid #E2E8F0;
+        }
+        .tab-inactive:hover {
+            background-color: #F1F5F9;
+            color: #1B396A;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-tecnm-blue selection:text-white flex flex-col min-h-screen">
+
+    <!-- Barra de Navegación enfocada en los 4 Temas -->
+    <header class="sticky top-0 z-40 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-tecnm-blue flex items-center justify-center text-white font-bold shadow-sm">
+                        <i data-lucide="award" class="w-5 h-5 text-tecnm-gold"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold tracking-wider uppercase text-tecnm-wine block">IFC-1008 · Contenido Temático</span>
+                        <span class="text-sm sm:text-base font-bold text-slate-900 leading-tight">Calidad en los Sistemas de Información</span>
+                    </div>
+                </div>
+
+                <!-- Accesos directos a cada Tema -->
+                <nav class="hidden md:flex items-center space-x-1 text-xs lg:text-sm font-semibold">
+                    <button onclick="selectTema(1)" class="px-3 py-2 rounded-lg text-slate-600 hover:text-tecnm-blue hover:bg-slate-100 transition">Tema 1: Conceptos Básicos</button>
+                    <button onclick="selectTema(2)" class="px-3 py-2 rounded-lg text-slate-600 hover:text-tecnm-blue hover:bg-slate-100 transition">Tema 2: Calidad en Desarrollo</button>
+                    <button onclick="selectTema(3)" class="px-3 py-2 rounded-lg text-slate-600 hover:text-tecnm-blue hover:bg-slate-100 transition">Tema 3: Aseguramiento (SQA)</button>
+                    <button onclick="selectTema(4)" class="px-3 py-2 rounded-lg text-slate-600 hover:text-tecnm-blue hover:bg-slate-100 transition">Tema 4: Modelos y Estándares</button>
+                </nav>
+
+                <!-- Botón Vista Completa / Pestañas -->
+                <button onclick="toggleAllView()" id="btn-view-mode" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold bg-tecnm-blue/10 text-tecnm-blue hover:bg-tecnm-blue hover:text-white transition">
+                    <i data-lucide="layout-list" class="w-4 h-4"></i>
+                    <span id="view-mode-text">Ver los 4 temas</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Encabezado Compacto del Temario -->
+    <section class="hero-gradient text-white py-10 sm:py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-white/15 text-amber-200 border border-white/20 mb-3">
+                        <i data-lucide="book-open-check" class="w-3.5 h-3.5"></i>
+                        Temario Desarrollado · 4 Unidades Temáticas
+                    </div>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                        Calidad en los Sistemas de Información
+                    </h1>
+                    <p class="text-sm sm:text-base text-blue-100/90 mt-2 max-w-3xl">
+                        Desarrollo conceptual y explicación detallada de cada uno de los 4 temas y sus subtemas oficiales.
+                    </p>
+                </div>
+
+                <!-- Buscador de conceptos dentro de los temas -->
+                <div class="w-full lg:w-80 shrink-0">
+                    <label for="search-temas" class="sr-only">Buscar en los temas</label>
+                    <div class="relative">
+                        <i data-lucide="search" class="w-4 h-4 text-blue-200 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input type="text" id="search-temas" onkeyup="handleSearch()" placeholder="Buscar subtema o concepto (ej. SQA, ISO, CMMI)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white placeholder-blue-200/80 text-sm focus:outline-none focus:ring-2 focus:ring-tecnm-gold focus:bg-white/15 transition">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contenido Principal: Navegación de Temas y Desarrollo Detallado -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-grow w-full">
+
+        <!-- Pestañas de Selección de Tema -->
+        <div id="tema-tabs" class="flex overflow-x-auto no-scrollbar gap-2.5 pb-4 mb-6">
+            <button onclick="selectTema(1)" id="tab-1" class="tab-active px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold">1</span>
+                Conceptos básicos de calidad
+            </button>
+            <button onclick="selectTema(2)" id="tab-2" class="tab-inactive px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold">2</span>
+                Calidad enfocada al desarrollo de SI
+            </button>
+            <button onclick="selectTema(3)" id="tab-3" class="tab-inactive px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold">3</span>
+                Aseguramiento de la calidad (SQA)
+            </button>
+            <button onclick="selectTema(4)" id="tab-4" class="tab-inactive px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold">4</span>
+                Modelos y estándares de calidad
+            </button>
+        </div>
+
+        <!-- Contenedor donde se renderizan los temas desarrollados -->
+        <div id="temas-container" class="space-y-10">
+            <!-- Renderizado dinámico por JS -->
+        </div>
+
+        <!-- Navegación Inferior entre Temas -->
+        <div id="bottom-nav" class="mt-10 pt-6 border-t border-slate-200 flex justify-between items-center">
+            <button onclick="prevTema()" id="btn-prev" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none transition shadow-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Tema Anterior
+            </button>
+            <span id="tema-indicator" class="text-xs font-bold uppercase tracking-wider text-slate-400">Tema 1 de 4</span>
+            <button onclick="nextTema()" id="btn-next" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-tecnm-blue text-sm font-semibold text-white hover:bg-tecnm-dark disabled:opacity-40 disabled:pointer-events-none transition shadow-sm">
+                Siguiente Tema
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Footer Minimalista -->
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2 text-xs">
+            <p class="text-slate-300 font-semibold">IFC-1008 · Calidad en los Sistemas de Información</p>
+            <p>Contenido estructurado con base en los 4 temas oficiales · Ingeniería Informática</p>
+        </div>
+    </footer>
+
+    <!-- Base de Conocimiento de los 4 Temas y Lógica -->
+    <script>
+        const temarioData = [
+            {
+                id: 1,
+                numero: "Tema 1",
+                titulo: "Conceptos básicos de calidad",
+                introduccion: "Reconoce la terminología fundamental y la importancia estratégica de la calidad en todos los procesos organizacionales, incluyendo el ciclo de vida del desarrollo de sistemas de información y el compromiso integral de quienes intervienen en su construcción.",
+                subtemasDetallados: [
+                    {
+                        codigo: "1.1",
+                        nombre: "Definición de calidad",
+                        contenido: "La calidad es el grado en el que un conjunto de características inherentes de un producto, proceso o servicio cumple con los requisitos establecidos y satisface las necesidades explícitas e implícitas del cliente o usuario."
+                    },
+                    {
+                        codigo: "1.2",
+                        nombre: "Definición de control de calidad",
+                        contenido: "Consiste en el conjunto de técnicas, inspecciones, pruebas y actividades operativas utilizadas para verificar que los productos o entregables cumplan con los estándares y especificaciones definidos durante cada etapa de producción, detectando y corrigiendo desviaciones."
+                    },
+                    {
+                        codigo: "1.3",
+                        nombre: "Definición de calidad de sistemas de información",
+                        contenido: "Es la concordancia del software y de los sistemas de información con los requerimientos funcionales y de rendimiento explícitamente establecidos, con los estándares de desarrollo documentados y con las características implícitas que se esperan de todo software desarrollado profesionalmente (usabilidad, fiabilidad, mantenibilidad y seguridad)."
+                    },
+                    {
+                        codigo: "1.4",
+                        nombre: "Importancia de la calidad",
+                        contenido: "La calidad en los sistemas de información determina la competitividad, credibilidad y permanencia de las organizaciones actuales, garantizando soluciones confiables que respaldan la operación diaria y la toma de decisiones."
+                    },
+                    {
+                        codigo: "1.4.1",
+                        nombre: "La calidad y el mundo globalizado",
+                        contenido: "En un mercado global altamente competitivo, las empresas con mayor impacto y alcance cuentan con certificaciones en sus procesos de desarrollo de software. La calidad deja de ser un diferenciador opcional para convertirse en un requisito indispensable para competir y colaborar internacionalmente."
+                    },
+                    {
+                        codigo: "1.4.2",
+                        nombre: "Compromiso total con la calidad",
+                        contenido: "El logro de la calidad no recae exclusivamente en un departamento de pruebas, sino que exige la participación activa, ética y coordinada de la alta dirección, analistas, desarrolladores, líderes de proyecto y usuarios finales a lo largo de todo el proceso."
+                    },
+                    {
+                        codigo: "1.4.3",
+                        nombre: "El aumento del riesgo asociado a la poca calidad",
+                        contenido: "La ausencia de calidad en los sistemas de información incrementa exponencialmente los riesgos operativos, financieros, legales y reputacionales: fallas críticas en producción, pérdida o corrupción de datos, vulnerabilidades de seguridad y altos costos por retrabajo."
+                    },
+                    {
+                        codigo: "1.5",
+                        nombre: "Calidad total",
+                        contenido: "Es una filosofía de gestión organizacional orientada a la mejora continua (ciclo PHVA: Planear, Hacer, Verificar, Actuar) en todos los niveles y procesos de la empresa, buscando la excelencia operativa y la máxima satisfacción del cliente interno y externo."
+                    }
+                ]
+            },
+            {
+                id: 2,
+                numero: "Tema 2",
+                titulo: "Calidad enfocada al desarrollo de sistemas de información",
+                introduccion: "Resalta la importancia de medir el desempeño durante el desarrollo de sistemas de información, aplicando técnicas y herramientas para registrar, contabilizar, prevenir y corregir defectos, gestionar el tiempo y analizar los costos asociados a la calidad.",
+                subtemasDetallados: [
+                    {
+                        codigo: "2.1",
+                        nombre: "Calidad en los sistemas de información",
+                        contenido: "Implica integrar criterios de calidad desde la ingeniería de requerimientos, análisis y diseño hasta la codificación, pruebas e implantación, asegurando que el sistema resuelva efectivamente el problema del negocio con eficiencia y mantenibilidad."
+                    },
+                    {
+                        codigo: "2.2",
+                        nombre: "Defectos y errores de calidad en los sistemas de información",
+                        contenido: "Distingue entre un error (equivocación humana cometida por el desarrollador o analista) y un defecto (imperfección o anomalía introducida en el código, diseño o documentación que puede provocar un fallo durante la ejecución del sistema)."
+                    },
+                    {
+                        codigo: "2.2.1",
+                        nombre: "El cuaderno de registro de defectos",
+                        contenido: "Es una bitácora o instrumento sistemático (inspirado en prácticas como PSP) donde se documenta cada defecto encontrado: fase en que se inyectó, fase en que se detectó, tipo de defecto, tiempo requerido para corregirlo y descripción de la solución."
+                    },
+                    {
+                        codigo: "2.2.2",
+                        nombre: "Contabilización de defectos y errores",
+                        contenido: "Consiste en cuantificar y clasificar estadísticamente los defectos por módulo, severidad y etapa del ciclo de vida, permitiendo identificar patrones recurrentes y áreas críticas del sistema que requieren mayor atención."
+                    },
+                    {
+                        codigo: "2.2.3",
+                        nombre: "Formas de encontrar y corregir defectos",
+                        contenido: "Incluye técnicas estáticas (revisiones por pares, inspecciones de código, recorridos estructurados) y técnicas dinámicas (pruebas unitarias, de integración, de sistema, de estrés y de aceptación) seguidas de procesos disciplinados de depuración y pruebas de regresión."
+                    },
+                    {
+                        codigo: "2.2.4",
+                        nombre: "El costo de encontrar y corregir defectos",
+                        contenido: "El costo de corregir un defecto crece de manera exponencial conforme avanza el ciclo de vida del desarrollo: detectar y corregir un error en la fase de requisitos o diseño es significativamente más económico que hacerlo durante las pruebas finales o cuando el sistema ya está en producción."
+                    },
+                    {
+                        codigo: "2.3",
+                        nombre: "Listas de comprobación",
+                        contenido: "Las checklists son herramientas estructuradas de verificación que enumeran criterios específicos a revisar en documentos, diseño o código fuente, ayudando a prevenir omisiones humanas y estandarizar las revisiones de calidad."
+                    },
+                    {
+                        codigo: "2.4",
+                        nombre: "Gestión del tiempo para el desarrollo de sistemas de información",
+                        contenido: "Comprende la estimación realista, planificación, registro y seguimiento del tiempo invertido en cada actividad del proyecto, evitando entregas apresuradas que sacrifiquen las pruebas y comprometan la calidad del producto final."
+                    },
+                    {
+                        codigo: "2.5",
+                        nombre: "Obtener calidad en los sistemas de información (métodos, métricas, metodologías, estándares)",
+                        contenido: "La calidad se construye mediante la aplicación disciplinada de metodologías de ingeniería de software, estándares de codificación y documentación, métodos formales de verificación y métricas objetivas (complejidad ciclomática, densidad de defectos, cobertura de pruebas)."
+                    },
+                    {
+                        codigo: "2.6",
+                        nombre: "Controlar la calidad del sistema de información",
+                        contenido: "Monitorea los resultados específicos del desarrollo mediante auditorías técnicas, métricas de desempeño y pruebas sistemáticas para determinar si cumplen con los estándares de calidad relevantes e identificar formas de eliminar las causas de un desempeño insatisfactorio."
+                    },
+                    {
+                        codigo: "2.7",
+                        nombre: "Costo de calidad de los sistemas de información",
+                        contenido: "Engloba todos los costos en los que incurre una organización para asegurar que el sistema cumpla con los requisitos de calidad, así como los costos derivados de no haberlo hecho bien desde la primera vez."
+                    },
+                    {
+                        codigo: "2.7.1",
+                        nombre: "Cálculo del costo de la calidad",
+                        contenido: "Se calcula sumando los costos de conformidad —costos de prevención (capacitación, estándares, planificación) y costos de evaluación (pruebas, inspecciones, auditorías)— más los costos de no conformidad —fallas internas (retrabajo antes de entregar) y fallas externas (soporte post-entrega, garantías, pérdida de clientes)—."
+                    }
+                ]
+            },
+            {
+                id: 3,
+                numero: "Tema 3",
+                titulo: "Aseguramiento de la calidad de los sistemas de información (SQA)",
+                introduccion: "Revisa las medidas de fiabilidad, disponibilidad y seguridad, la relación de la ingeniería de sistemas de información con el Aseguramiento de la Calidad del Software (SQA), sus actividades, roles y la elaboración de un plan integral que garantice la visibilidad y calidad del proceso y del producto.",
+                subtemasDetallados: [
+                    {
+                        codigo: "3.1",
+                        nombre: "Medidas de fiabilidad y de disponibilidad",
+                        contenido: "La fiabilidad mide la probabilidad de que un sistema opere sin fallos durante un periodo determinado bajo condiciones específicas (evaluada mediante indicadores como el Tiempo Medio Entre Fallos - MTBF). La disponibilidad mide el porcentaje de tiempo en que el sistema está operativo y accesible para los usuarios cuando lo requieren (incorporando el Tiempo Medio de Reparación - MTTR)."
+                    },
+                    {
+                        codigo: "3.2",
+                        nombre: "Seguridad de los sistemas de información",
+                        contenido: "Garantiza la confidencialidad, integridad y disponibilidad (tríada CIA) de los datos y recursos tecnológicos frente a accesos no autorizados, ataques o pérdidas, integrando controles de autenticación, cifrado, respaldos y gestión de vulnerabilidades como atributo esencial de calidad."
+                    },
+                    {
+                        codigo: "3.3",
+                        nombre: "Relación de la ingeniería de sistemas de información con SQA",
+                        contenido: "Mientras la ingeniería de sistemas de información proporciona los métodos y herramientas para construir el software, el Aseguramiento de la Calidad del Software (SQA) actúa como una actividad protectora transversal que audita y verifica que dichos métodos y estándares se apliquen correctamente en cada fase."
+                    },
+                    {
+                        codigo: "3.4",
+                        nombre: "Definición y propósito del SQA",
+                        contenido: "SQA (Software Quality Assurance) es un conjunto planificado y sistemático de acciones necesarias para proporcionar la confianza adecuada de que el producto de software y su proceso de desarrollo cumplen con los requisitos técnicos y estándares establecidos, brindando visibilidad a la gerencia."
+                    },
+                    {
+                        codigo: "3.4.1",
+                        nombre: "Actividades del SQA",
+                        contenido: "Incluye la elaboración del Plan SQA, participación en el desarrollo de la descripción del proceso, revisión de actividades de ingeniería de software para verificar conformidad, auditoría de productos de trabajo designados, registro de desviaciones (no conformidades) y generación de informes a la dirección."
+                    },
+                    {
+                        codigo: "3.4.2",
+                        nombre: "Roles y responsabilidades de los equipos de SQA",
+                        contenido: "Los ingenieros y auditores de SQA actúan con independencia objetiva respecto al equipo de desarrollo; son responsables de definir estándares, ejecutar auditorías de proceso y producto, dar seguimiento a las acciones correctivas y asesorar al equipo en mejores prácticas de calidad."
+                    },
+                    {
+                        codigo: "3.4.3",
+                        nombre: "Métodos, metodologías, estándares y herramientas",
+                        contenido: "El equipo SQA emplea revisiones técnicas formales (RTF), auditorías de configuración, análisis estático de código, herramientas automatizadas de gestión de pruebas y seguimiento de incidencias alineadas a estándares internacionales (como IEEE 730 para planes SQA)."
+                    }
+                ]
+            },
+            {
+                id: 4,
+                numero: "Tema 4",
+                titulo: "Modelos y estándares de calidad aplicados al sistema de información",
+                introduccion: "Estudia las principales normas internacionales, modelos de madurez y marcos de mejora de procesos aplicados a la ingeniería de software y a los sistemas de información, así como las tendencias actuales de la industria.",
+                subtemasDetallados: [
+                    {
+                        codigo: "4.1",
+                        nombre: "ISO - Nomenclatura y certificación ISO 9001:2000",
+                        contenido: "La Organización Internacional de Normalización (ISO) establece estándares globales mediante comités técnicos. La norma ISO 9001 (evolucionada desde su versión 9001:2000 con enfoque basado en procesos) especifica los requisitos para un Sistema de Gestión de la Calidad (SGC), permitiendo a las organizaciones de software certificar la consistencia y mejora continua de sus procesos."
+                    },
+                    {
+                        codigo: "4.2",
+                        nombre: "La norma ISO/IEC 9126",
+                        contenido: "Estándar internacional (antecedente directo de la familia ISO/IEC 25000 - SQuaRE) diseñado para evaluar la calidad del producto de software mediante un modelo estructurado en seis características principales: Funcionalidad, Fiabilidad, Usabilidad, Eficiencia, Mantenibilidad y Portabilidad, además de métricas de calidad externa, interna y en uso."
+                    },
+                    {
+                        codigo: "4.3",
+                        nombre: "MOPROSOFT",
+                        contenido: "Modelo de Procesos para la Industria del Software desarrollado en México (norma NMX-I-059-NYCE), estructurado en tres categorías de procesos —Alta Dirección (DIR), Gestión (GER) y Operación (OPE)— diseñado específicamente para elevar la capacidad y competitividad de las pequeñas y medianas empresas desarrolladoras de software."
+                    },
+                    {
+                        codigo: "4.4",
+                        nombre: "SPICE",
+                        contenido: "Software Process Improvement and Capability Determination (estándar ISO/IEC 15504, evolucionado a ISO/IEC 33000) proporciona un marco de referencia internacional para evaluar y mejorar la capacidad y madurez de los procesos de desarrollo, mantenimiento y gestión de software."
+                    },
+                    {
+                        codigo: "4.5",
+                        nombre: "PSP/TSP",
+                        contenido: "Personal Software Process (PSP) y Team Software Process (TSP), desarrollados por Watts Humphrey en el SEI, son metodologías complementarias: PSP capacita al ingeniero individual en planificación, medición de tiempo y control personal de defectos, mientras que TSP integra a ingenieros certificados en PSP para formar equipos autodirigidos de alto rendimiento."
+                    },
+                    {
+                        codigo: "4.6",
+                        nombre: "CMMI",
+                        contenido: "Capability Maturity Model Integration es un modelo de referencia del SEI que integra mejores prácticas para evaluar y mejorar la madurez de los procesos organizacionales en cinco niveles: 1. Inicial, 2. Gestionado, 3. Definido, 4. Gestionado Cuantitativamente y 5. En Optimización."
+                    },
+                    {
+                        codigo: "4.7",
+                        nombre: "Tendencias actuales aplicadas a la calidad en los Sistemas de información",
+                        contenido: "Abarca la integración de la calidad continua en metodologías ágiles (Scrum, Kanban), cultura DevOps y DevSecOps, automatización de pruebas en pipelines de Integración Continua y Entrega Continua (CI/CD), calidad en aplicaciones móviles y en la nube, así como el estándar ISO/IEC 25000 (SQuaRE)."
+                    }
+                ]
+            }
+        ];
+
+        let currentTema = 1;
+        let showAll = false;
+        let searchQuery = "";
+
+        // Renderiza una tarjeta enfocada exclusivamente en el tema y sus subtemas
+        function renderTemaCard(tema) {
+            const subtemasHTML = tema.subtemasDetallados.map(sub => {
+                const isSubSub = sub.codigo.split('.').length === 3; // ej. 1.4.1, 2.2.1, 3.4.1
+                return `
+                    <div class="p-4 sm:p-5 rounded-xl border ${isSubSub ? 'ml-0 sm:ml-6 bg-amber-50/40 border-amber-200/70' : 'bg-slate-50/90 border-slate-200/80'} transition hover:border-tecnm-blue/40">
+                        <div class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-extrabold ${isSubSub ? 'bg-tecnm-gold text-white' : 'bg-tecnm-blue text-white'} shrink-0 mt-0.5">
+                                ${sub.codigo}
+                            </span>
+                            <div class="space-y-1.5">
+                                <h4 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                                    ${sub.nombre}
+                                </h4>
+                                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                                    ${sub.contenido}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            return `
+                <article class="bg-white rounded-2xl shadow-md border border-slate-200/90 overflow-hidden">
+                    <!-- Cabecera del Tema -->
+                    <div class="bg-gradient-to-r from-slate-900 via-tecnm-dark to-tecnm-blue px-6 py-6 text-white">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                            <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-tecnm-gold text-white">
+                                ${tema.numero} de 4
+                            </span>
+                            <span class="text-xs bg-white/15 px-3 py-1 rounded-full font-medium text-blue-100">
+                                ${tema.subtemasDetallados.length} subtemas
+                            </span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">${tema.titulo}</h2>
+                        <p class="text-xs sm:text-sm text-blue-100/90 mt-2 leading-relaxed max-w-4xl">
+                            ${tema.introduccion}
+                        </p>
+                    </div>
+
+                    <!-- Cuerpo del Tema: Exclusivamente Subtemas Desarrollados -->
+                    <div class="p-6 sm:p-8">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-tecnm-blue mb-4 flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-4 h-4"></i>
+                            Subtemas y Desarrollo Conceptual
+                        </h3>
+                        <div class="space-y-3.5">
+                            ${subtemasHTML}
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Renderiza según el estado (pestaña individual, vista completa o búsqueda)
+        function renderTemas() {
+            const container = document.getElementById('temas-container');
+            const bottomNav = document.getElementById('bottom-nav');
+
+            if (searchQuery.trim() !== "") {
+                const q = searchQuery.toLowerCase();
+                const filtered = temarioData.filter(t =>
+                    t.titulo.toLowerCase().includes(q) ||
+                    t.introduccion.toLowerCase().includes(q) ||
+                    t.subtemasDetallados.some(s => s.codigo.toLowerCase().includes(q) || s.nombre.toLowerCase().includes(q) || s.contenido.toLowerCase().includes(q))
+                );
+
+                bottomNav.style.display = 'none';
+                if (filtered.length === 0) {
+                    container.innerHTML = `
+                        <div class="bg-white rounded-2xl p-10 text-center border border-slate-200">
+                            <i data-lucide="search-x" class="w-10 h-10 text-slate-400 mx-auto mb-3"></i>
+                            <h3 class="text-base font-bold text-slate-800">No se encontraron coincidencias</h3>
+                            <p class="text-sm text-slate-500 mt-1">Intenta buscar con otros términos como "Calidad total", "Defectos", "SQA", "ISO", "MOPROSOFT" o "CMMI".</p>
+                        </div>
+                    `;
+                } else {
+                    container.innerHTML = filtered.map(renderTemaCard).join('');
+                }
+            } else if (showAll) {
+                bottomNav.style.display = 'none';
+                container.innerHTML = temarioData.map(renderTemaCard).join('');
+            } else {
+                bottomNav.style.display = 'flex';
+                const selected = temarioData.find(t => t.id === currentTema);
+                container.innerHTML = renderTemaCard(selected);
+                updateBottomNav();
+            }
+
+            lucide.createIcons();
+        }
+
+        function updateBottomNav() {
+            document.getElementById('tema-indicator').textContent = `Tema ${currentTema} de 4`;
+            document.getElementById('btn-prev').disabled = currentTema === 1;
+            document.getElementById('btn-next').disabled = currentTema === 4;
+        }
+
+        function selectTema(id) {
+            currentTema = id;
+            searchQuery = "";
+            document.getElementById('search-temas').value = "";
+
+            if (showAll) {
+                showAll = false;
+                document.getElementById('view-mode-text').textContent = 'Ver los 4 temas';
+                document.getElementById('tema-tabs').classList.remove('opacity-50');
+            }
+
+            for (let i = 1; i <= 4; i++) {
+                const btn = document.getElementById(`tab-${i}`);
+                const badge = btn.querySelector('span');
+                if (i === id) {
+                    btn.className = "tab-active px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5";
+                    badge.className = "w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center text-xs font-bold";
+                } else {
+                    btn.className = "tab-inactive px-4 py-3 rounded-xl text-sm font-semibold whitespace-nowrap transition flex items-center gap-2.5";
+                    badge.className = "w-6 h-6 rounded-lg bg-slate-100 text-slate-700 flex items-center justify-center text-xs font-bold";
+                }
+            }
+
+            renderTemas();
+            window.scrollTo({ top: document.getElementById('tema-tabs').offsetTop - 80, behavior: 'smooth' });
+        }
+
+        function prevTema() {
+            if (currentTema > 1) selectTema(currentTema - 1);
+        }
+
+        function nextTema() {
+            if (currentTema < 4) selectTema(currentTema + 1);
+        }
+
+        function toggleAllView() {
+            showAll = !showAll;
+            searchQuery = "";
+            document.getElementById('search-temas').value = "";
+            const btnText = document.getElementById('view-mode-text');
+            const tabsBar = document.getElementById('tema-tabs');
+
+            if (showAll) {
+                btnText.textContent = 'Vista por pestañas';
+                tabsBar.classList.add('opacity-50');
+            } else {
+                btnText.textContent = 'Ver los 4 temas';
+                tabsBar.classList.remove('opacity-50');
+            }
+            renderTemas();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-temas').value;
+            renderTemas();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderTemas();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
